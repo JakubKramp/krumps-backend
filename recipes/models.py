@@ -148,8 +148,8 @@ class IngredientItem(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     amount: Mapped[int] = mapped_column()
 
-    ingredient_id: Mapped[int | None] = mapped_column(ForeignKey("ingredient.id"))
-    ingredient: Mapped["Ingredient | None"] = relationship(back_populates="ingredient_items", lazy="selectin")
+    ingredient_id: Mapped[int] = mapped_column(ForeignKey("ingredient.id"))
+    ingredient: Mapped["Ingredient"] = relationship(back_populates="ingredient_items", lazy="selectin")
 
     dish_id: Mapped[int | None] = mapped_column(ForeignKey("dish.id"))
     dish: Mapped["Dish | None"] = relationship(back_populates="ingredients", lazy="selectin")
