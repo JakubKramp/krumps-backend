@@ -24,15 +24,13 @@ jobs:
 
   bandit-check:
     runs-on: ubuntu-latest
-    permissions:
-      security-events: write
-      actions: read
-      contents: read
     steps:
-      - name: Perform Bandit Analysis
-        uses: PyCQA/bandit-action@v1
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
         with:
-          severity: high
+          enable-cache: true
+      - run: uv sync --frozen --only-group ci
+      - run: uv run bandit -r . -x ./.venv,./migrations -lll
 
   tests:
     runs-on: ubuntu-latest

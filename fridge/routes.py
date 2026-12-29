@@ -7,10 +7,9 @@ from starlette.responses import Response
 from app.security import get_current_user
 from app.utils.db import get_session
 from auth.models import User
-from fridge.models import Fridge
-from fridge.schemas import FridgeDetails
-from recipes.models import Ingredient, Product
-from recipes.schemas import CreateProduct
+from fridge.models import Fridge, Product
+from fridge.schemas import CreateProduct, FridgeDetails
+from recipes.models import Ingredient
 
 fridge_router = APIRouter(prefix="/fridge", tags=["fridge"])
 

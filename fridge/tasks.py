@@ -5,13 +5,10 @@ from sqlalchemy import update
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from app.celery_app import celery_app
-from app.utils.db import engine
 from auth.models import Profile, User  # noqa
 from config import settings
-from fridge.models import Fridge  # noqa
-from recipes.models import Ingredient, Product  # noqa
-
-async_session = async_sessionmaker(engine, expire_on_commit=False)
+from fridge.models import Fridge, Product  # noqa
+from recipes.models import Ingredient  # noqa
 
 
 @celery_app.task

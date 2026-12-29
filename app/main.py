@@ -1,14 +1,10 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from sqlalchemy.ext.asyncio import create_async_engine
 
 from auth.routes import user_router
 from config import settings
 from fridge.routes import fridge_router
 from recipes.routes import ingredient_router
-
-engine = create_async_engine(settings.DATABASE_URL)
-
 
 app = FastAPI()
 

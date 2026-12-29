@@ -24,8 +24,8 @@ if config.config_file_name is not None:
 # for 'autogenerate' support
 # from myapp import mymodel
 from auth.models import User, Profile
-from recipes.models import Ingredient, IngredientItem, Dish, Product
-from fridge.models import Fridge
+from recipes.models import Comment, Dish, Image, Ingredient, IngredientItem, Tag
+from fridge.models import Fridge, Product
 target_metadata = Base.metadata
 
 

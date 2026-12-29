@@ -1,4 +1,5 @@
 from datetime import timedelta
+from pathlib import Path
 
 import boto3
 from fastapi import HTTPException, UploadFile
@@ -175,4 +176,46 @@ class TestFileUploader(FileUploader):
         return BLANK_JPEG
 
 
-FILE_UPLOADER_CLASSES = {"google": GcloudFileUploader, "aws": S3FileUploader, "test": TestFileUploader}
+class LocalFileUploader(FileUploader):
+    @staticmethod
+    def get_client():
+        from config import settings
+
+        media_dir = Path(settings.LOCAL_MEDIA_DIR)
+        media_dir.mkdir(parents=True, exist_ok=True)
+        return media_dir
+
+    async def upload_file(self):
+        self.validate_file()
+        if not self.file.filename:
+            raise HTTPException(status_code=400, detail="Filename is required")
+        contents = await self.file.read()
+        (self.client / self.file.filename).write_bytes(contents)
+
+    @staticmethod
+    def delete_file(filename: str):
+        from config import settings
+
+        path = Path(settings.LOCAL_MEDIA_DIR) / filename
+        if path.exists():
+            path.unlink()
+
+    @staticmethod
+    def get_url(filename: str) -> str:
+        from config import settings
+
+        return str((Path(settings.LOCAL_MEDIA_DIR) / filename).resolve())
+
+    @staticmethod
+    def read_file(filename: str) -> bytes:
+        from config import settings
+
+        return (Path(settings.LOCAL_MEDIA_DIR) / filename).read_bytes()
+
+
+FILE_UPLOADER_CLASSES = {
+    "local": LocalFileUploader,
+    "google": GcloudFileUploader,
+    "aws": S3FileUploader,
+    "test": TestFileUploader,
+}
