@@ -4,7 +4,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from auth.models import User
-from recipes.models import Product
+from fridge.models import Product
 from recipes.tests.test_data.example_data import example_db_product, example_product
 
 

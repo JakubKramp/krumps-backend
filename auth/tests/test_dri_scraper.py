@@ -3,7 +3,7 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from auth.dri_scrapper import DRIClient
+from auth.dri_scraper import DRIClient
 from auth.models import Profile
 from auth.schemas import DietaryReferenceIntakes
 

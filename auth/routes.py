@@ -15,7 +15,7 @@ from app.security import (
     get_password_hash,
 )
 from app.utils.db import get_session
-from auth.dri_scrapper import DRIClient
+from auth.dri_scraper import DRIClient
 from auth.exceptions import credentials_exception
 from auth.models import (
     Profile,

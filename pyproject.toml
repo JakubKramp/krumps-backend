@@ -58,5 +58,5 @@ asyncio_mode = "auto"
 
 [tool.coverage.run]
 source = ["fridge", "recipes", "auth"]
-omit = ["*/tests/*", "*/test_*.py", 'auth/dri_scrapper.py', 'recipes/nutritional_data.py', '*/core/*']
+omit = ["*/tests/*", "*/test_*.py", 'auth/dri_scraper.py', 'recipes/nutritional_data.py', '*/core/*']
 concurrency = ["greenlet", "thread"]

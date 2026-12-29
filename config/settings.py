@@ -62,6 +62,7 @@ AWS_REGION = env("AWS_REGION", default=None)
 FILE_MAX_UPLOAD_SIZE = env.int("FILE_MAX_UPLOAD_SIZE")
 ALLOWED_EXTENSIONS = env.list("ALLOWED_EXTENSIONS")
 FILE_URL_EXPIRATION_SECONDS = env.int("FILE_URL_EXPIRATION_SECONDS", default=3600)
+LOCAL_MEDIA_DIR = env("LOCAL_MEDIA_DIR", default="media")
 
 # Indexed rather than .get(..., None): an unknown provider is a misconfiguration and
 # should fail at startup like the required env vars above, not on the first upload.

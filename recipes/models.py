@@ -1,4 +1,4 @@
-from datetime import date, datetime
+from datetime import datetime
 from http.client import HTTPException
 from typing import TYPE_CHECKING, List
 
@@ -26,7 +26,6 @@ from config import settings
 # module at runtime, so a real import here would be circular.
 if TYPE_CHECKING:
     from auth.models import User
-    from fridge.models import Fridge
 
 
 class Ingredient(Base):
@@ -156,58 +155,6 @@ class IngredientItem(Base):
     dish: Mapped["Dish | None"] = relationship(back_populates="ingredients", lazy="selectin")
 
 
-class Product(Base):
-    """
-    Item with an amount and expiry date.
-    Relations:
-    - IngredientItem(recipes) many to one
-    - Dish(ingredients) many to one
-    """
-
-    __tablename__ = "product"
-    id: Mapped[int] = mapped_column(primary_key=True)
-    ingredient_id: Mapped[int] = mapped_column(ForeignKey("ingredient.id"))
-    ingredient: Mapped["Ingredient"] = relationship(lazy="selectin")
-    amount: Mapped[int] = mapped_column()
-    expires_on: Mapped[date] = mapped_column()
-    marked_for_delete: Mapped[bool] = mapped_column(default=False)
-    fridge_id: Mapped[int | None] = mapped_column(ForeignKey("fridge.id"))
-    fridge: Mapped["Fridge"] = relationship(
-        back_populates="products",
-        lazy="selectin",
-        uselist=True,
-    )
-
-    @property
-    def name(self) -> str:
-        return self.ingredient.name
-
-    @name.setter
-    def name(self, value: str) -> None:
-        pass  # name is set via ingredient, ignore
-
-    def is_expired(self) -> bool:
-        return self.expires_on < date.today()
-
-    @classmethod
-    def expired(cls):
-        return cls.marked_for_delete == True
-
-    @classmethod
-    async def create(cls, session: AsyncSession, **kwargs) -> "Product":
-        name = kwargs.pop("name")
-        ingredient = await session.scalar(select(Ingredient).where(Ingredient.name == name))
-        if not ingredient:
-            ingredient = Ingredient(name=name)
-            session.add(ingredient)
-            await session.flush()
-        await session.refresh(ingredient)
-        product = cls(**kwargs, ingredient=ingredient)
-        session.add(product)
-        await session.flush()
-        return product
-
-
 class Tag(Base):
     """
     Tags a dish with a specific characteristic.
@@ -222,8 +169,8 @@ class Tag(Base):
 
 class Image(Base):
     """
-    Tags a dish with a specific characteristic.
-    - Dish(recipes) many to many, through dish_tag
+    Stores metadata for a dish image uploaded to the configured file uploader.
+    - Dish(recipes) many to one
     """
 
     __tablename__ = "images"
@@ -300,9 +247,6 @@ class Comment(Base):
 
     def __repr__(self) -> str:
         return f"Comment(id={self.id!r}, dish_id={self.dish_id!r}, parent_id={self.parent_id!r})"
-
-
-from sqlalchemy import event
 
 
 @event.listens_for(Image, "after_delete")

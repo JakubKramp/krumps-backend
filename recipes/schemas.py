@@ -1,9 +1,9 @@
-from datetime import date, datetime
+from datetime import datetime
 from typing import List, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from recipes.tests.test_data.example_data import example_ingredient, example_product, example_tag
+from recipes.tests.test_data.example_data import example_ingredient, example_tag
 
 
 class NutritionalValues(BaseModel):
@@ -186,14 +186,6 @@ class DishDetail(ListDish):
             }
         }
         from_attributes = True
-
-
-class CreateProduct(BaseModel):
-    name: str
-    amount: int
-    expires_on: date | None = None
-
-    model_config = ConfigDict(from_attributes=True, json_schema_extra={"example": example_product})
 
 
 class DishFilterParams(BaseModel):
