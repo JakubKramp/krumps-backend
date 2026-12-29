@@ -73,6 +73,8 @@ async def get_expired_products(
     )
     result = await session.scalars(query)
     expired_products = result.first()
+    if not expired_products:
+        return FridgeDetails(products=[])
     return expired_products
 
 

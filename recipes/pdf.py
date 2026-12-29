@@ -46,6 +46,17 @@ def main_image(dish: Dish) -> Image | None:
     return next((image for image in dish.images if image.is_main), None)
 
 
+def nutrition_per_serving(nutrition: dict | None, servings: int | None) -> dict[str, float] | None:
+    """Divide every nutritional value by the number of servings, or None if missing."""
+    if not nutrition or not servings:
+        return None
+    return {
+        key: round(value / servings, 1)
+        for key, value in nutrition.items()
+        if value is not None
+    }
+
+
 def kcal_per_serving(nutrition: dict | None, servings: int | None) -> int | None:
     """Per-serving calories, or None when either half of the division is missing."""
     if not nutrition or not servings:
@@ -61,6 +72,8 @@ def render_dish_pdf(dish: Dish, nutrition: dict | None = None) -> bytes:
         dish=dish,
         main_image=main_image(dish),
         kcal_per_serving=kcal_per_serving(nutrition, dish.servings),
+        nutrition=nutrition,
+        nutrition_per_serving=nutrition_per_serving(nutrition, dish.servings),
         logo_src=None,
     )
     # base_url lets relative asset paths in the template resolve against

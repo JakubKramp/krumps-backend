@@ -152,8 +152,27 @@
   .step-body { display: inline-block; width: calc(100% - 9mm); font-size: 10.5pt; line-height: 1.5; }
 
   /* Never split a row or a step across a page boundary. */
-  .ingredients tr, .step { break-inside: avoid; }
+  .ingredients tr, .nutrition tr, .step { break-inside: avoid; }
   h2 { break-after: avoid; }
+
+  .nutrition-section { margin-top: 8mm; }
+  .nutrition { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+  .nutrition th {
+    text-align: right;
+    font-size: 7.5pt;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--faint);
+    padding: 0 0 2mm;
+    border-bottom: 0.6pt solid var(--rule);
+  }
+  .nutrition th:first-child { text-align: left; }
+  .nutrition td {
+    padding: 1.5mm 0;
+    border-bottom: 0.4pt dotted var(--rule);
+  }
+  .nutrition .val { text-align: right; color: var(--muted); white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -208,6 +227,46 @@
       {% endfor %}
     </div>
   </div>
+
+  {% if nutrition %}
+  <div class="nutrition-section">
+    <h2>Nutritional Values</h2>
+    <table class="nutrition">
+      <thead>
+        <tr>
+          <th>Nutrient</th>
+          <th>Total</th>
+          {% if nutrition_per_serving %}<th>Per serving</th>{% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% set rows = [
+          ("Calories", "calories", "kcal"),
+          ("Protein", "protein", "g"),
+          ("Carbohydrates", "carbohydrates_total", "g"),
+          ("Sugar", "sugar", "g"),
+          ("Fat", "fat_total", "g"),
+          ("Fiber", "fiber", "g"),
+          ("Sodium", "sodium", "mg"),
+          ("Potassium", "potassium", "mg"),
+        ] %}
+        {% for label, key, unit in rows %}
+        {% if key in nutrition and nutrition[key] is not none %}
+        <tr>
+          <td>{{ label }}</td>
+          <td class="val">{{ "%.1f"|format(nutrition[key]) }} {{ unit }}</td>
+          {% if nutrition_per_serving %}
+          <td class="val">
+            {% if key in nutrition_per_serving %}{{ "%.1f"|format(nutrition_per_serving[key]) }} {{ unit }}{% else %}—{% endif %}
+          </td>
+          {% endif %}
+        </tr>
+        {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
 
 </body>
 </html>
