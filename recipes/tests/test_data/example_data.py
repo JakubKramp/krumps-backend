@@ -4,7 +4,6 @@ example_product = {
     "name": "carrot",
     "amount": 100,
     "expires_on": "2026-12-31",
-    "fridge_id": 1,
 }
 example_db_product = {
     "name": "carrot",
