@@ -12,7 +12,13 @@
   @page {
     size: A4;
     margin: 16mm 15mm 18mm;
+    background: #faf6ef;
 
+    @bottom-left {
+      content: "";
+      border-top: 0.4pt solid #d8c9b3;
+      padding-top: 4mm;
+    }
     @bottom-center {
       content: "Recipe from Krumps \00B7 krumps.app";
       font-family: var(--body-font);
@@ -29,6 +35,8 @@
       font-size: 8pt;
       color: #8a7a68;
       padding-top: 4mm;
+      border-top: 0.4pt solid #d8c9b3;
+      white-space: nowrap;
     }
   }
 
@@ -62,10 +70,7 @@
     margin: 0;
     font-family: var(--body-font);
     color: var(--ink);
-    /* Background is on @page rather than body so it covers the full sheet
-       including the margins, on every page. */
   }
-  @page { background: #faf6ef; }
 
   .logo { height: 12mm; margin-bottom: 6mm; }
 
@@ -159,11 +164,13 @@
 
   <h1>{{ dish.name }}</h1>
 
+  {% if dish.prep_time or dish.servings or kcal_per_serving is not none %}
   <p class="meta">
     {% if dish.prep_time %}<span>{{ dish.prep_time }} min</span>{% endif %}
     {% if dish.servings %}<span>Serves {{ dish.servings }}</span>{% endif %}
-    {% if kcal_per_serving %}<span>{{ kcal_per_serving }} kcal / serving</span>{% endif %}
+    {% if kcal_per_serving is not none %}<span>{{ kcal_per_serving }} kcal / serving</span>{% endif %}
   </p>
+  {% endif %}
 
   {# src is an s3:// key resolved by the url_fetcher, so rendering never
      performs an HTTP request against a presigned URL. #}
@@ -180,7 +187,7 @@
         {% for item in dish.ingredients %}
         <tr>
           <td>{{ item.ingredient.name }}</td>
-          <td class="amount">{{ item.amount }}</td>
+          <td class="amount">{{ item.amount }} g</td>
         </tr>
         {% else %}
         <tr><td colspan="2">No ingredients listed.</td></tr>

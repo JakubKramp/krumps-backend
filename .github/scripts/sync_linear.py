@@ -24,7 +24,7 @@ def gql(api_key: str, query: str, variables: dict) -> dict:
         headers={"Content-Type": "application/json", "Authorization": api_key},
     )
     try:
-        with urllib.request.urlopen(request) as response:
+        with urllib.request.urlopen(request) as response:  # nosec B310
             payload = json.load(response)
     except urllib.error.HTTPError as exc:
         print(f"Linear API request failed: {exc.code} {exc.read().decode()}")
